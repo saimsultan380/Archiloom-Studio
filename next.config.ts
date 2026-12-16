@@ -4,6 +4,9 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   trailingSlash: true,
+  images: {
+    unoptimized: true,
+  },
   async redirects() {
     return [
       // www → non-www (production domain)
