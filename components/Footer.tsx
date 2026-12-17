@@ -130,10 +130,23 @@ export function Footer() {
         </div>
         <div className="flex flex-col gap-6 border-t border-white/10 py-8 md:flex-row md:items-center md:justify-between">
           <Logo />
-          <p className="text-sm text-white/70">
-            © 2026 Archiloom Studio
-            <span className="mt-1 block md:ml-3 md:mt-0 md:inline">{studio.tagline}</span>
-          </p>
+          <div className="text-sm text-white/70">
+            <p>
+              © 2026 Archiloom Studio
+              <span className="mt-1 block md:ml-3 md:mt-0 md:inline">{studio.tagline}</span>
+            </p>
+            <p className="mt-1 text-xs text-white/55">
+              Built by{" "}
+              <a
+                href="https://apexcodester.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-white/80 underline decoration-white/30 underline-offset-4 transition-colors hover:text-signal hover:decoration-signal"
+              >
+                Apex Codester
+              </a>
+            </p>
+          </div>
           <button
             type="button"
             onClick={() => setPrivacyOpen(true)}

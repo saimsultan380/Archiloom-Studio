@@ -73,7 +73,7 @@ export const about = {
 
 export const studio = {
   name: "Archiloom Studio",
-  email: "hello@archiloom.studio",
+  email: "info@archiloomstudio.com",
   website: "archiloomstudio.com",
   websiteUrl: "https://archiloomstudio.com",
   tagline: "Your Vision. Our Design Expertise. Reliable Project Delivery.",
