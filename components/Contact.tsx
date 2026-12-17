@@ -34,6 +34,13 @@ export function Contact({ formOnly = false }: { formOnly?: boolean }) {
           <div id="quote-form" className={`border border-n-300 bg-n-100 p-6 md:p-8 lg:p-10 ${formOnly ? "" : "lg:col-span-7"}`}>
             <p className="font-display text-[12px] font-semibold tracking-[0.14em] text-n-700 uppercase">Enquiry</p>
             <h3 className="mt-3 font-display text-[28px] font-semibold tracking-[-0.03em]">Tell Us About Your Project</h3>
+            <p className="mt-2 text-[15px] leading-[1.6] text-n-700">
+              Need a tailored scope or dedicated hours? Contact our team for a personalized package at{" "}
+              <a href="mailto:archiloomstudio2024@gmail.com" className="text-link font-medium text-charcoal">
+                archiloomstudio2024@gmail.com
+              </a>
+              .
+            </p>
             <QuoteForm />
           </div>
         </div>

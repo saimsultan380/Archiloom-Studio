@@ -66,7 +66,7 @@ export function Pricing() {
               </ul>
               <div className="mt-auto pt-8">
                 <Button
-                  href={`/contact/?plan=${pkg.id}`}
+                  href={`/contact/?plan=${pkg.id}#quote-form`}
                   variant={pkg.featured ? "primary" : "secondary"}
                   className="w-full"
                 >
@@ -85,8 +85,8 @@ export function Pricing() {
           </span>
           <span className="mt-2 block text-charcoal md:mt-3 md:text-[17px]">
             Have a Unique Project in Mind?{" "}
-            <Link href="/contact/?plan=custom" className="text-link font-display font-semibold">
-              Let&apos;s build a dedicated support plan →
+            <Link href="/contact/?plan=custom#quote-form" className="text-link font-display font-semibold">
+              Contact our team for a personalized package →
             </Link>
           </span>
         </p>
@@ -104,7 +104,7 @@ export function Pricing() {
               ))}
             </ol>
             <div className="mt-8">
-              <Button href={`/contact/?plan=${active.id}`} onClick={() => setActive(null)}>
+              <Button href={`/contact/?plan=${active.id}#quote-form`} onClick={() => setActive(null)}>
                 Let&apos;s Collaborate
               </Button>
             </div>

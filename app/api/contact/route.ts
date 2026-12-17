@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { planOptions } from "@/data/packages";
+import { studio } from "@/data/site";
 import { contactSchema } from "@/lib/contact-schema";
 
 const allowedFileTypes = new Set([
@@ -53,6 +55,60 @@ export async function POST(request: Request) {
     }
   }
 
-  // Stub only. This draft validates the enquiry and does not store or email it.
-  return NextResponse.json({ ok: true });
+  const planLabel = planOptions.find((option) => option.value === parsed.data.plan)?.label;
+  const resendKey = process.env.RESEND_API_KEY;
+  let delivered = false;
+
+  if (resendKey) {
+    const lines = [
+      `Name: ${parsed.data.name}`,
+      `Email: ${parsed.data.email}`,
+      parsed.data.phone ? `Phone / WhatsApp: ${parsed.data.phone}` : null,
+      parsed.data.company ? `Company: ${parsed.data.company}` : null,
+      planLabel ? `Selected Package: ${planLabel}` : null,
+      `Service: ${parsed.data.service}`,
+      `Role: ${parsed.data.role}`,
+      `Project Type: ${parsed.data.projectType}`,
+      `Location: ${parsed.data.location}`,
+      parsed.data.area ? `Area: ${parsed.data.area}` : null,
+      `Stage: ${parsed.data.stage}`,
+      `Deliverables: ${parsed.data.deliverables.join(", ")}`,
+      `Budget: ${parsed.data.budget}`,
+      `Timeline: ${parsed.data.timeline}`,
+      "",
+      "Project Detail:",
+      parsed.data.message,
+    ]
+      .filter((line): line is string => line !== null)
+      .join("\n");
+
+    const attachments = file
+      ? [
+          {
+            filename: file.name || "attachment",
+            content: Buffer.from(await file.arrayBuffer()).toString("base64"),
+          },
+        ]
+      : undefined;
+
+    const emailRes = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${resendKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: process.env.CONTACT_FROM_EMAIL || "Archiloom Studio <onboarding@resend.dev>",
+        to: [studio.email],
+        reply_to: parsed.data.email,
+        subject: `New ${planLabel ? `${planLabel} ` : ""}Enquiry from ${parsed.data.name}`,
+        text: lines,
+        attachments,
+      }),
+    }).catch(() => null);
+
+    delivered = Boolean(emailRes?.ok);
+  }
+
+  return NextResponse.json({ ok: true, delivered, recipient: studio.email });
 }

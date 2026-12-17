@@ -21,6 +21,7 @@ import {
   type EnquiryTimeline,
 } from "@/data/enquiry";
 import { planOptions, type PlanId } from "@/data/packages";
+import { studio } from "@/data/site";
 import { Button } from "@/components/Button";
 import { contactSchema, type ContactInput } from "@/lib/contact-schema";
 
@@ -79,14 +80,21 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
   const [formError, setFormError] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [delivered, setDelivered] = useState(false);
 
   useEffect(() => {
     const service = params.get("service");
     const plan = params.get("plan");
+    const validPlan = isPlan(plan) ? plan : "";
+    const isSubscription = validPlan === "basic" || validPlan === "standard" || validPlan === "hourly";
     setForm((current) => ({
       ...current,
-      service: service && service in serviceQueryMap ? serviceQueryMap[service] : current.service,
-      plan: isPlan(plan) ? plan : current.plan,
+      service:
+        service && service in serviceQueryMap
+          ? serviceQueryMap[service]
+          : current.service || (isSubscription ? "outsourcing" : ""),
+      plan: validPlan || current.plan,
+      budget: current.budget || (isSubscription ? "unsure" : ""),
     }));
   }, [params]);
 
@@ -138,12 +146,13 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
       body.set("payload", JSON.stringify(parsed.data));
       if (file) body.set("file", file);
       const response = await fetch("/api/contact", { method: "POST", body });
+      const data = (await response.json().catch(() => null)) as { message?: string; delivered?: boolean } | null;
       if (!response.ok) {
-        const data = (await response.json().catch(() => null)) as { message?: string } | null;
         setFormError(data?.message || "Something went wrong. Please try again.");
         setStatus("error");
         return;
       }
+      setDelivered(Boolean(data?.delivered));
       setStatus("success");
     } catch {
       setFormError("Something went wrong. Please try again.");
@@ -151,37 +160,108 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
     }
   }
 
+  const planLabel = planOptions.find((option) => option.value === form.plan)?.label;
+
   if (status === "success") {
+    const mailBody = encodeURIComponent(
+      [
+        `Name: ${form.name}`,
+        `Email: ${form.email}`,
+        form.phone ? `Phone: ${form.phone}` : "",
+        form.company ? `Company: ${form.company}` : "",
+        planLabel ? `Package: ${planLabel}` : "",
+        `Service: ${form.service}`,
+        `Location: ${form.location}`,
+        `Timeline: ${form.timeline}`,
+        "",
+        form.message,
+      ]
+        .filter(Boolean)
+        .join("\n"),
+    );
+    const mailtoHref = `mailto:${studio.email}?subject=${encodeURIComponent(
+      `New ${planLabel ? `${planLabel} ` : ""}Enquiry — ${form.name}`,
+    )}&body=${mailBody}`;
+
     return (
       <div className="border border-n-300 bg-white p-6" role="status">
         <p className="font-display text-2xl font-semibold tracking-[-0.03em]">Thank you, {form.name}.</p>
         <p className="mt-3 max-w-xl text-[16px] leading-[1.6] text-n-700">
-          This design draft validated your enquiry. It is not emailed or stored yet.
+          {delivered
+            ? `Your enquiry has been sent to our team at ${studio.email}. We will review your details and reply shortly.`
+            : `Your enquiry is ready for our team at ${studio.email}. Click below to send it directly from your email app, or email us anytime for a personalized package.`}
         </p>
-        <button
-          type="button"
-          className="text-link mt-6 font-display text-sm font-semibold"
-          onClick={() => {
-            setForm(empty);
-            setFile(null);
-            setStatus("idle");
-          }}
-        >
-          Send another enquiry
-        </button>
+        <div className="mt-6 flex flex-wrap items-center gap-4">
+          {!delivered ? (
+            <Button href={mailtoHref}>Send via Email App</Button>
+          ) : null}
+          <button
+            type="button"
+            className="text-link font-display text-sm font-semibold"
+            onClick={() => {
+              setForm(empty);
+              setFile(null);
+              setDelivered(false);
+              setStatus("idle");
+            }}
+          >
+            Send another enquiry
+          </button>
+        </div>
       </div>
     );
   }
 
-  const planLabel = planOptions.find((option) => option.value === form.plan)?.label;
-
   return (
     <form onSubmit={onSubmit} noValidate className={`grid gap-8 ${compact ? "" : "mt-8"}`}>
-      {planLabel ? (
-        <p className="text-[14px] text-n-700">
-          Engagement: <span className="font-medium text-charcoal">{planLabel}</span>
+      <div className="rounded-[8px] border border-charcoal/15 bg-white p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="font-display text-[12px] font-semibold tracking-[0.14em] text-n-700 uppercase">
+            {planLabel ? "Selected Package" : "Engagement & Packages"}
+          </p>
+          {planLabel ? (
+            <span className="rounded-full bg-signal px-3 py-1 font-display text-[11px] font-semibold tracking-[0.08em] text-charcoal uppercase">
+              {planLabel}
+            </span>
+          ) : null}
+        </div>
+        <p className="mt-2 text-[14px] leading-[1.55] text-n-700">
+          Select a package below or{" "}
+          <a href={`mailto:${studio.email}`} className="text-link font-medium text-charcoal">
+            contact our team for a personalized package
+          </a>{" "}
+          tailored to your hours, team size, and deliverables.
         </p>
-      ) : null}
+        <div className="mt-4 flex flex-wrap gap-2">
+          {planOptions
+            .filter((option) => option.value !== "undecided")
+            .map((option) => {
+              const active = form.plan === option.value;
+              return (
+                <button
+                  key={option.value}
+                  type="button"
+                  onClick={() => {
+                    const isSub = option.value === "basic" || option.value === "standard" || option.value === "hourly";
+                    setForm((current) => ({
+                      ...current,
+                      plan: active ? "" : option.value,
+                      service: !active && isSub && !current.service ? "outsourcing" : current.service,
+                      budget: !active && isSub && !current.budget ? "unsure" : current.budget,
+                    }));
+                  }}
+                  className={`rounded-full border px-3.5 py-1.5 font-display text-[12px] font-semibold transition-colors ${
+                    active
+                      ? "border-charcoal bg-charcoal text-white"
+                      : "border-charcoal/15 bg-n-100 text-charcoal hover:border-charcoal"
+                  }`}
+                >
+                  {option.label}
+                </button>
+              );
+            })}
+        </div>
+      </div>
 
       <Section index="01" title="What service do you need?" error={errors.service}>
         <ChoiceList
