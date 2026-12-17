@@ -17,7 +17,7 @@ export function Portfolio() {
   /** Homepage shows three rows of three cards; full set lives on /projects. */
   const HOME_LIMIT = 9;
   const visible = projects
-    .filter((project) => filter === "All" || project.category === filter)
+    .filter((project) => filter === "All" || project.categories.includes(filter))
     .slice(0, HOME_LIMIT);
 
   function card(project: Project) {

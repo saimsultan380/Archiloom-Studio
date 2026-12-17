@@ -60,7 +60,7 @@ export function ProjectDetail({
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/35 to-transparent" />
             <div className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto w-full max-w-[1440px] px-6 pb-10 md:px-10 md:pb-14">
               <p className="font-display text-[12px] font-semibold tracking-[0.16em] text-white/75 uppercase">
-                {project.category} · {project.location}
+                {project.categories.join(" / ")} · {project.location}
               </p>
               <h1 className="mt-3 max-w-4xl font-display text-[clamp(36px,6vw,72px)] leading-[0.95] font-semibold tracking-[-0.04em] text-white">
                 {project.name}

@@ -26,6 +26,7 @@ export type Project = {
   id: string;
   name: string;
   category: Exclude<ProjectCategory, "All">;
+  categories: Exclude<ProjectCategory, "All">[];
   location: string;
   timeline: string;
   projectType: string;
@@ -67,6 +68,7 @@ function project(input: {
   id: string;
   name: string;
   category: Exclude<ProjectCategory, "All">;
+  categories?: Exclude<ProjectCategory, "All">[];
   location: string;
   timeline?: string;
   projectType?: string;
@@ -95,6 +97,7 @@ function project(input: {
     id: input.id,
     name: input.name,
     category: input.category,
+    categories: input.categories ?? [input.category],
     location: input.location,
     timeline: input.timeline ?? "2023 — 2025",
     projectType,
@@ -187,6 +190,7 @@ const catalog: Project[] = [
     id: "cinnabon",
     name: "Cinnabon",
     category: "Interior Design",
+    categories: ["Interior Design", "3D Visualization"],
     location: "Lahore, Pakistan",
     timeline: "2024 — 2025",
     summary:
@@ -253,6 +257,7 @@ const catalog: Project[] = [
     id: "tacotarian",
     name: "Tacotarian",
     category: "Interior Design",
+    categories: ["Interior Design", "3D Visualization"],
     location: "USA",
     timeline: "2024 — 2025",
     summary:
@@ -466,6 +471,7 @@ const catalog: Project[] = [
     id: "richards-residence",
     name: "Richards Residence",
     category: "Architecture",
+    categories: ["Architecture", "Interior Design", "3D Visualization"],
     location: "Oakland, CA, USA",
     timeline: "2024 — 2025",
     summary:
@@ -487,6 +493,7 @@ const catalog: Project[] = [
     id: "flavoursrest",
     name: "Flavoursrest Building",
     category: "Architecture",
+    categories: ["Architecture", "3D Visualization"],
     location: "Canada",
     timeline: "2023 — 2024",
     summary:
@@ -503,6 +510,7 @@ const catalog: Project[] = [
     id: "naache-commons",
     name: "Naache Commons",
     category: "Architecture",
+    categories: ["Architecture", "3D Visualization"],
     location: "Canada",
     timeline: "2023 — 2024",
     summary:
@@ -539,8 +547,191 @@ const catalog: Project[] = [
       kind: "gif",
     },
   }),
+  project({
+    id: "brooks-building",
+    name: "Brooks Building",
+    category: "Architecture",
+    categories: ["Architecture", "3D Visualization"],
+    location: "Canada",
+    timeline: "2024 — 2025",
+    projectType: "Commercial architecture",
+    summary:
+      "An exterior and facade concept for Brooks Building in Canada — crisp retail frontage, warm orange accents and clear street visibility.",
+    brief:
+      "Massing, signage zones and glazing rhythm are composed so the retail plaza reads cleanly from the street while accommodating multiple tenant bays.",
+    prefix: "brooks-building",
+    cover: 1,
+    frameFrom: 2,
+    frameTo: 5,
+    video: {
+      src: "/images/brooks-building-completion.webp",
+      poster: "/images/brooks-building-01.webp",
+      label: "Completion loop",
+      kind: "gif",
+    },
+  }),
+  project({
+    id: "business-complex",
+    name: "Business Complex",
+    category: "Architecture",
+    categories: ["Architecture", "3D Visualization"],
+    location: "Commercial",
+    timeline: "2024 — 2025",
+    projectType: "Commercial architecture",
+    summary:
+      "A contemporary charcoal-clad business complex — bold cantilevered massing, full-height glazing and a refined arrival court.",
+    brief:
+      "The exterior architecture pairs dark metallic panels with warm soffit lighting and landscaped entry zones for a strong corporate presence.",
+    prefix: "business-complex",
+    cover: 1,
+    frameFrom: 2,
+    frameTo: 7,
+  }),
+  project({
+    id: "galleria-center",
+    name: "Galleria Center",
+    category: "Architecture",
+    categories: ["Architecture", "3D Visualization"],
+    location: "Commercial",
+    timeline: "2024 — 2025",
+    projectType: "Commercial architecture",
+    summary:
+      "An exterior architectural and visualization study for Galleria Center — clean horizontal planes, generous glazing and structured retail frontage.",
+    brief:
+      "Daylight, material contrast and pedestrian approach are balanced across the facade so the center reads as a cohesive destination.",
+    prefix: "galleria-center",
+    cover: 1,
+    frameFrom: 2,
+    frameTo: 6,
+  }),
+  project({
+    id: "lomond-community-center",
+    name: "Lomond Community Center",
+    category: "3D Visualization",
+    categories: ["3D Visualization", "Interior Design"],
+    location: "Canada",
+    timeline: "2024 — 2025",
+    projectType: "Community & Institutional",
+    summary:
+      "Exterior and interior visualization for Lomond Community Center in Canada — civic massing, gathering halls and warm public finishes.",
+    brief:
+      "Full 3D visualization and interior planning covering the main building elevation, multi-use community rooms and clear visitor circulation.",
+    prefix: "lomond-community-center",
+    cover: 1,
+    frameFrom: 2,
+    frameTo: 19,
+  }),
+  project({
+    id: "modern-usa-house",
+    name: "Modern USA House",
+    category: "Architecture",
+    location: "USA",
+    timeline: "2024 — 2025",
+    projectType: "Residential",
+    summary:
+      "A modern American farmhouse residence — crisp gable silhouettes, dark trim and expansive indoor–outdoor living.",
+    brief:
+      "The residential design balances traditional pitched forms with contemporary glazing, porch framing and clean exterior materiality.",
+    prefix: "modern-usa-house",
+    cover: 1,
+    frameFrom: 2,
+    frameTo: 5,
+    video: {
+      src: "/images/modern-usa-house-completion.webp",
+      poster: "/images/modern-usa-house-01.webp",
+      label: "Completion loop",
+      kind: "gif",
+    },
+  }),
+  project({
+    id: "residential-building",
+    name: "Residential Building",
+    category: "Architecture",
+    location: "Residential",
+    timeline: "2024 — 2025",
+    projectType: "Residential",
+    summary:
+      "A warm brick multi-unit residential building — articulated balconies, balanced fenestration and a grounded street-level facade.",
+    brief:
+      "Brickwork, dark metal accents and recessed terraces give the apartment elevation human scale and rhythm.",
+    prefix: "residential-building",
+    cover: 1,
+    frameFrom: 2,
+    frameTo: 6,
+  }),
+  project({
+    id: "usa-ranch-house",
+    name: "USA Ranch House",
+    category: "Architecture",
+    location: "USA",
+    timeline: "2024 — 2025",
+    projectType: "Residential",
+    summary:
+      "A warm taupe ranch-style residence in the USA — wide covered porches, natural stone accents and golden-hour exterior lighting.",
+    brief:
+      "Single-story horizontal massing opens onto generous outdoor verandas suited to relaxed residential living.",
+    prefix: "usa-ranch-house",
+    cover: 1,
+    frameFrom: 2,
+    frameTo: 4,
+    video: {
+      src: "/images/usa-ranch-house-completion.webp",
+      poster: "/images/usa-ranch-house-01.webp",
+      label: "Completion loop",
+      kind: "gif",
+    },
+  }),
+  project({
+    id: "dedicated-healthy-meal",
+    name: "Dedicated Healthy Meal",
+    category: "Interior Design",
+    location: "Canada",
+    timeline: "2024 — 2025",
+    projectType: "Hospitality, Food & Beverage",
+    summary:
+      "A clean, energetic food-service interior for Dedicated Healthy Meal in Canada — clear ordering counter, grab-and-go display and fresh finishes.",
+    brief:
+      "Space planning and interior visualization focused on fast pickup flow, bright brand visibility and a welcoming dining edge.",
+    prefix: "dedicated-healthy-meal",
+    cover: 1,
+    frameFrom: 2,
+    frameTo: 6,
+  }),
+  project({
+    id: "maryland-chicken",
+    name: "Maryland Chicken",
+    category: "Interior Design",
+    location: "UK",
+    timeline: "2024 — 2025",
+    projectType: "Hospitality, Food & Beverage",
+    summary:
+      "A fast-casual QSR interior for Maryland Chicken in the UK — bold brand signage, durable finishes and an efficient service counter.",
+    brief:
+      "Designed for high-volume takeaway and dine-in turnover with clear menu boards, queue guidance and easy-to-maintain surfaces.",
+    prefix: "maryland-chicken",
+    cover: 1,
+    frameFrom: 2,
+    frameTo: 6,
+  }),
+  project({
+    id: "motion-sportswear",
+    name: "Motion Sportswear",
+    category: "Interior Design",
+    categories: ["Interior Design", "3D Visualization"],
+    location: "KSA",
+    timeline: "2024 — 2025",
+    projectType: "Retail",
+    summary:
+      "A modern athletic retail interior for Motion Sportswear in KSA — dynamic lighting, perimeter display bays and sharp product staging.",
+    brief:
+      "The store layout highlights footwear and apparel zones with high-contrast architectural lighting and clean circulation.",
+    prefix: "motion-sportswear",
+    cover: 1,
+    frameFrom: 1,
+    frameTo: 1,
+  }),
 ];
 
-const retired = new Set(["chaos-karts", "bin-yaber", "bin-yaber-02", "cutbox", "take-burger"]);
+const retired = new Set(["bin-yaber"]);
 
 export const projects = catalog.filter((item) => !retired.has(item.id));

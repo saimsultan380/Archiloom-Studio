@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 
 export function ProjectIndex() {
   const [filter, setFilter] = useState<ProjectCategory>("All");
-  const visible = projects.filter((project) => filter === "All" || project.category === filter);
+  const visible = projects.filter((project) => filter === "All" || project.categories.includes(filter));
 
   return (
     <section className="bg-white pb-16 text-charcoal md:pb-24">
