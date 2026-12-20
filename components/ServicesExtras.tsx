@@ -1,88 +1,69 @@
-import Image from "next/image";
+import { Award, CalendarCheck, Coins, Maximize2 } from "lucide-react";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
 import { MapBackdrop } from "@/components/MapBackdrop";
-import { GreenBar, SectionLabel } from "@/components/SectionLabel";
+import { SectionLabel } from "@/components/SectionLabel";
 
-const audiences = [
+const reasons = [
   {
-    title: "Homeowners",
-    body: "A clear house idea, drawings you can read, and a path from first sketch to permit.",
+    title: "Cost-Effective Support",
+    body: "Access a full design team for a fraction of the cost of a full-time hire.",
+    icon: Coins,
+    featured: true,
   },
   {
-    title: "Developers",
-    body: "Massing, feasibility and sets that hold under review, financing and the market.",
+    title: "Scalable Resources",
+    body: "Quickly scale up or down based on your project workload and deadlines.",
+    icon: Maximize2,
   },
   {
-    title: "Contractors & AEC",
-    body: "Drafting, coordination and visuals that sit cleanly inside your templates and deadlines.",
+    title: "Reliable & Flexible",
+    body: "A trusted extension of your team that delivers consistently and keeps projects on track.",
+    icon: CalendarCheck,
   },
-] as const;
-
-const capabilities = [
-  { label: "01", title: "Spatial design", body: "Plans, elevations and interiors with a single idea held through." },
-  { label: "02", title: "Technical sets", body: "Permit and construction drawings coordinated for review and site." },
-  { label: "03", title: "Immersive visuals", body: "Renders and walkthroughs that explain light, material and scale." },
+  {
+    title: "Industry Standards",
+    body: "High-quality, accurate, and compliance-ready deliverables that meet your project needs.",
+    icon: Award,
+  },
 ] as const;
 
 export function ServicesExtras() {
   return (
     <>
-      <section className="bg-white py-16 text-charcoal md:py-24">
-        <Container>
-          <div className="grid items-end gap-8 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-6">
-              <SectionLabel label="Approach" />
-              <h2 className="mt-4 font-display text-[clamp(32px,4vw,44px)] font-bold leading-[1.1] tracking-[-0.03em]">
-                What every engagement <span className="title-accent">covers</span>
-              </h2>
-              <GreenBar />
-            </div>
-            <p className="max-w-md text-[17px] leading-[1.6] text-n-700 lg:col-span-6">
-              Scope, drawings and delivery stay in one studio conversation — so the idea is never lost between concept and construction.
-            </p>
-          </div>
-          <div className="mt-12 grid gap-8 border-t border-n-300 md:grid-cols-3 md:gap-0">
-            {capabilities.map((item) => (
-              <article key={item.title} className="border-b border-n-300 py-8 md:border-b-0 md:border-r md:px-8 md:py-10 md:first:pl-0 md:last:border-r-0 md:last:pr-0">
-                <p className="font-display text-[12px] font-semibold tracking-[0.16em] text-signal">{item.label}</p>
-                <h3 className="mt-5 font-display text-[22px] font-semibold tracking-[-0.02em]">{item.title}</h3>
-                <p className="mt-3 text-[15px] leading-[1.6] text-n-700">{item.body}</p>
-              </article>
-            ))}
-          </div>
-        </Container>
-      </section>
-
       <section className="relative overflow-hidden bg-charcoal py-16 text-white md:py-24">
-        <div className="bg-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden />
+        <div className="bg-grid pointer-events-none absolute inset-0 opacity-75" aria-hidden />
         <MapBackdrop place="right" />
         <Container className="relative">
-          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <SectionLabel label="Clients" tone="dark" />
-              <h2 className="mt-4 font-display text-[clamp(32px,4vw,44px)] font-bold leading-[1.1] tracking-[-0.03em]">
-                Built for the people who <span className="title-accent">make</span> buildings
-              </h2>
-              <GreenBar />
-              <ul className="mt-10 space-y-8">
-                {audiences.map((item) => (
-                  <li key={item.title}>
-                    <h3 className="font-display text-[20px] font-semibold tracking-[-0.02em]">{item.title}</h3>
-                    <p className="mt-2 max-w-md text-[16px] leading-[1.6] text-white/75">{item.body}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="relative aspect-[4/5] overflow-hidden border border-white/15 sm:aspect-[16/10] lg:aspect-[4/5]">
-              <Image
-                src="/images/harbor-interior.jpg"
-                alt="Quiet workplace interior with daylight and timber"
-                fill
-                className="object-cover"
-                sizes="(min-width: 1024px) 40vw, 100vw"
-              />
-            </div>
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="font-display text-[clamp(32px,4.2vw,50px)] font-bold leading-[1.08] tracking-[-0.035em]">
+              Why Clients <span className="text-signal">Choose Us?</span>
+            </h2>
+            <p className="mt-4 text-[16px] leading-[1.6] text-white/75">
+              Get specialized architectural support that expands your capacity, keeps projects moving, and delivers high-quality output—without the cost of hiring in-house.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {reasons.map((item) => {
+              const IconComp = item.icon;
+              return (
+                <article
+                  key={item.title}
+                  className={`rounded-xl border p-6 transition-colors duration-300 ${
+                    "featured" in item && item.featured
+                      ? "border-signal/60 bg-signal/10"
+                      : "border-white/15 bg-white/[0.03] hover:border-signal/50"
+                  }`}
+                >
+                  <IconComp className="h-8 w-8 text-signal" strokeWidth={1.75} aria-hidden />
+                  <h3 className="mt-5 font-display text-[19px] font-semibold tracking-[-0.02em]">
+                    {item.title}
+                  </h3>
+                  <span className="mt-3 block h-[2px] w-10 bg-action" aria-hidden />
+                  <p className="mt-4 text-[14px] leading-[1.6] text-white/75">{item.body}</p>
+                </article>
+              );
+            })}
           </div>
         </Container>
       </section>

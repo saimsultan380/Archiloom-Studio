@@ -1,11 +1,13 @@
 "use client";
 
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { services } from "@/data/services";
 import { navLinks } from "@/data/site";
 import { Button } from "@/components/Button";
+import { Icon } from "@/components/Icon";
 import { Logo } from "@/components/Logo";
 import { SteppedBlocks } from "@/components/SteppedBlocks";
 import { cn } from "@/lib/cn";
@@ -68,6 +70,57 @@ export function Header() {
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
           {navLinks.map((link) => {
             const isActive = current(link.href);
+            if (link.href === "/services/") {
+              return (
+                <div key={link.href} className="group/services relative">
+                  <Link
+                    href={link.href}
+                    className={cn(
+                      "group relative inline-flex items-center gap-1 py-2 font-display text-[13px] font-medium tracking-[0.03em] text-white/75 transition-colors duration-300 hover:text-white",
+                      isActive && "text-white",
+                    )}
+                    aria-current={isActive ? "page" : undefined}
+                  >
+                    {link.label}
+                    <ChevronDown
+                      className="h-3.5 w-3.5 transition-transform duration-300 group-hover/services:rotate-180"
+                      strokeWidth={2}
+                      aria-hidden
+                    />
+                    <span
+                      className={cn(
+                        "absolute bottom-0.5 left-0 h-px w-full origin-left bg-signal transition-transform duration-300",
+                        isActive ? "scale-x-100" : "scale-x-0 group-hover/services:scale-x-100",
+                      )}
+                    />
+                  </Link>
+                  <div className="pointer-events-none invisible absolute top-full left-0 z-50 w-72 pt-2 opacity-0 transition-all duration-200 group-focus-within/services:pointer-events-auto group-focus-within/services:visible group-focus-within/services:opacity-100 group-hover/services:pointer-events-auto group-hover/services:visible group-hover/services:opacity-100">
+                    <div className="rounded-xl border border-white/15 bg-charcoal/95 p-2 shadow-2xl backdrop-blur-xl">
+                      <Link
+                        href="/services/"
+                        className="block rounded-lg px-3 py-2 font-display text-[12px] font-semibold tracking-[0.08em] text-signal uppercase transition-colors hover:bg-white/10"
+                      >
+                        All Services Overview →
+                      </Link>
+                      <div className="my-1.5 h-px bg-white/10" />
+                      <ul className="space-y-0.5">
+                        {services.map((service) => (
+                          <li key={service.id}>
+                            <Link
+                              href={`/services/${service.id}/`}
+                              className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+                            >
+                              <Icon name={service.icon} size={16} className="shrink-0 text-signal" />
+                              <span className="leading-snug">{service.title}</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              );
+            }
             return (
               <Link
                 key={link.href}
@@ -108,15 +161,31 @@ export function Header() {
         <div id="mobile-menu" className="mobile-menu bg-grid fixed inset-x-0 top-[72px] bottom-0 z-[80] flex flex-col overflow-y-auto overscroll-contain bg-charcoal px-6 py-8 text-white lg:hidden">
           <nav className="flex flex-1 flex-col items-start justify-center gap-7 text-left" aria-label="Mobile">
             {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="group inline-flex items-start gap-2 font-display text-[clamp(32px,8vw,44px)] font-medium leading-none tracking-[-0.03em]"
-              >
-                {link.label}
-                <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-signal" strokeWidth={1.75} aria-hidden />
-              </Link>
+              <div key={link.href} className="w-full">
+                <Link
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="group inline-flex items-start gap-2 font-display text-[clamp(32px,8vw,44px)] font-medium leading-none tracking-[-0.03em]"
+                >
+                  {link.label}
+                  <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-signal" strokeWidth={1.75} aria-hidden />
+                </Link>
+                {link.href === "/services/" ? (
+                  <ul className="mt-3 space-y-2 border-l border-white/15 pl-4">
+                    {services.map((service) => (
+                      <li key={service.id}>
+                        <Link
+                          href={`/services/${service.id}/`}
+                          onClick={() => setOpen(false)}
+                          className="block text-[14px] text-white/70 hover:text-signal"
+                        >
+                          {service.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
             ))}
           </nav>
           <div className="flex flex-col items-start pt-8 pb-2">

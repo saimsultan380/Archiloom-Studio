@@ -14,8 +14,8 @@ export function Portfolio() {
   const [filter, setFilter] = useState<ProjectCategory>("All");
   const [cursor, setCursor] = useState({ x: 0, y: 0, visible: false });
   const [selected, setSelected] = useState<Project | null>(null);
-  /** Homepage shows three rows of three cards; full set lives on /projects. */
-  const HOME_LIMIT = 9;
+  /** Homepage shows three rows of four cards on wide screens; full set lives on /projects. */
+  const HOME_LIMIT = 12;
   const visible = projects
     .filter((project) => filter === "All" || project.categories.includes(filter))
     .slice(0, HOME_LIMIT);
@@ -53,12 +53,12 @@ export function Portfolio() {
 
   return (
     <section id="work" className="bg-white py-16 md:py-24 lg:py-32">
-      <Container>
+      <Container className="max-w-[1440px]">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <SectionLabel label="Work" />
-            <h2 className="mt-4 font-display text-[clamp(56px,8vw,104px)] leading-[0.9] font-light tracking-[-0.045em]">
-              We <span className="title-accent">create</span>
+            <h2 className="mt-4 font-display text-[clamp(52px,7.5vw,96px)] leading-[0.9] font-light tracking-[-0.045em]">
+              Featured <span className="title-accent">Projects</span>
             </h2>
             <GreenBar />
           </div>
@@ -100,7 +100,7 @@ export function Portfolio() {
                   </div>
                 ))}
               </div>
-              <div className="hidden grid-cols-3 gap-x-8 gap-y-14 md:grid">
+              <div className="hidden grid-cols-3 gap-x-6 gap-y-12 md:grid xl:grid-cols-4 xl:gap-x-7">
                 {visible.map((project) => (
                   <div key={project.id}>{card(project)}</div>
                 ))}

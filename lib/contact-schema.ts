@@ -25,6 +25,8 @@ export const contactSchema = z.object({
   email: z.string().trim().email("Enter a valid email address."),
   phone: z.string().trim().max(40).optional().or(z.literal("")),
   plan: z.string().trim().max(40).optional().or(z.literal("")),
+  referral: z.string().trim().max(80).optional().or(z.literal("")),
+  nda: z.boolean().optional(),
 });
 
 export type ContactInput = z.infer<typeof contactSchema>;

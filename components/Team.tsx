@@ -20,17 +20,17 @@ export function Team() {
           </div>
           <p className="max-w-[12rem] pb-1 text-right text-sm text-n-700 sm:max-w-none">Meet the creative minds.</p>
         </div>
-        <div className="mt-12 grid grid-cols-2 items-end gap-x-4 gap-y-12 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-8">
+        <div className="mt-12 grid grid-cols-2 items-start gap-x-4 gap-y-12 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-8">
           {team.map((member, index) => (
             <Reveal key={member.id} delay={index * 0.06}>
               <article className="group" tabIndex={0} aria-label={`${member.name}, ${member.designation}`}>
-                <div className="relative aspect-[3/5] w-full bg-n-100">
+                <div className="relative aspect-[3/4] w-full overflow-hidden bg-n-100">
                   {member.image ? (
                     <Image
                       src={member.image}
                       alt={member.name}
                       fill
-                      className="object-contain object-bottom grayscale transition-[filter] duration-500 ease-out group-hover:grayscale-0 group-focus-within:grayscale-0"
+                      className="object-cover object-top grayscale transition-[filter] duration-500 ease-out group-hover:grayscale-0 group-focus-within:grayscale-0"
                       sizes="(min-width: 1024px) 22vw, 46vw"
                     />
                   ) : (

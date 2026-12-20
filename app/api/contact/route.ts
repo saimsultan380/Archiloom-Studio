@@ -75,6 +75,8 @@ export async function POST(request: Request) {
       `Deliverables: ${parsed.data.deliverables.join(", ")}`,
       `Budget: ${parsed.data.budget}`,
       `Timeline: ${parsed.data.timeline}`,
+      parsed.data.referral ? `Heard About Us: ${parsed.data.referral}` : null,
+      parsed.data.nda ? "NDA Requested: Yes — send NDA before sharing files" : null,
       "",
       "Project Detail:",
       parsed.data.message,

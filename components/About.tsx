@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { about } from "@/data/site";
 import { Container } from "@/components/Container";
 import { MapBackdrop } from "@/components/MapBackdrop";
 import { SectionHeading } from "@/components/SectionLabel";
@@ -10,30 +9,27 @@ export function About() {
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-80" aria-hidden />
       <MapBackdrop place="right" />
       <Container className="relative">
-        <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-20">
-          <div>
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
             <SectionHeading label="About" title={<>About <span className="title-accent">us</span></>} tone="dark" />
-            <div className="relative mt-8 aspect-[16/10] overflow-hidden">
+            <div className="relative mt-8 aspect-[16/10] overflow-hidden border border-white/15">
               <Image
-                src="/images/interior-living.jpg"
-                alt="Calm living room with oak, plaster and a long garden window"
+                src="/images/about-studio.webp"
+                alt="Archiloom Studio architects collaborating around plans and 3D models"
                 fill
                 className="object-cover"
                 sizes="(min-width: 1024px) 40vw, 100vw"
               />
             </div>
           </div>
-          <div>
-            <div className="max-w-xl space-y-5 text-[17px] leading-[1.7] text-white/75">
-              {about.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-            <div className="mt-10 max-w-xl">
-              <h3 className="font-display text-[22px] font-semibold tracking-[-0.02em]">Mission</h3>
-              <p className="mt-3 text-[17px] leading-[1.7] text-white/75">{about.mission}</p>
-              <h3 className="mt-8 font-display text-[22px] font-semibold tracking-[-0.02em]">Vision</h3>
-              <p className="mt-3 text-[17px] leading-[1.7] text-white/75">{about.vision}</p>
+          <div className="border-white/15 lg:col-span-7 lg:border-l lg:pl-12">
+            <div className="max-w-2xl space-y-6 text-[19px] leading-[1.65] text-white/90 sm:text-[21px]">
+              <p>
+                <span className="font-semibold text-signal">Archiloom Studio</span> brings together architects, interior designers, and technical professionals to deliver architectural outsourcing, design, documentation, and visualization services worldwide.
+              </p>
+              <p>
+                Established in <span className="font-semibold text-action">2024</span>, our studio builds on a team&apos;s professional experience dating back to <span className="font-semibold text-action">2016</span>, with over <span className="font-semibold text-action">800</span> projects delivered across international markets.
+              </p>
             </div>
           </div>
         </div>
