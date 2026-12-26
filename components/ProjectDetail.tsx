@@ -21,7 +21,6 @@ export function ProjectDetail({
     { label: "Project", value: project.projectType },
     { label: "Client", value: project.client },
     { label: "Location", value: project.location },
-    { label: "Timeline", value: project.timeline },
     { label: "Scope", value: project.scope },
   ];
 

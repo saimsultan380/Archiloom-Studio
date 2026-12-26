@@ -133,6 +133,7 @@ const catalog: Project[] = [
     id: "masala-pizza-schaumburg",
     name: "Masala Pizza",
     category: "Interior Design",
+    categories: ["Interior Design", "CAD/Revit & Documentation"],
     location: "Schaumburg, IL, USA",
     timeline: "2024 — 2025",
     summary:
@@ -142,11 +143,11 @@ const catalog: Project[] = [
     prefix: "masala",
     cover: 1,
     frameFrom: 2,
-    frameTo: 10,
+    frameTo: 7,
     video: {
       src: "/images/masala-completion.webp",
       poster: "/images/masala-01.webp",
-      label: "Completion loop",
+      label: "Drawings & completion loop",
       kind: "gif",
     },
   }),
@@ -169,6 +170,7 @@ const catalog: Project[] = [
     id: "finish-line-haircuts",
     name: "Finish Line Haircuts",
     category: "Interior Design",
+    categories: ["Interior Design", "CAD/Revit & Documentation"],
     location: "USA",
     timeline: "2023 — 2024",
     summary:
@@ -177,12 +179,12 @@ const catalog: Project[] = [
       "The concept turns a neighborhood cut shop into a race-day pit stop: dark shell, red accents, mirrored stations and lighting that feels fast without shouting.",
     prefix: "finish-line",
     cover: 1,
-    frameFrom: 1,
-    frameTo: 7,
+    frameFrom: 2,
+    frameTo: 6,
     video: {
       src: "/images/finish-line-completion.webp",
       poster: "/images/finish-line-01.webp",
-      label: "Completion loop",
+      label: "Drawings & completion loop",
       kind: "gif",
     },
   }),
@@ -200,7 +202,7 @@ const catalog: Project[] = [
     prefix: "cinnabon",
     cover: 1,
     frameFrom: 2,
-    frameTo: 11,
+    frameTo: 6,
   }),
   project({
     id: "seven-leaves-cafe",
@@ -213,9 +215,9 @@ const catalog: Project[] = [
     brief:
       "The fit-out balances brand warmth with a practical queue-to-pickup path suited to a busy urban café.",
     prefix: "seven-leaves",
-    cover: 2,
-    frameFrom: 1,
-    frameTo: 6,
+    cover: 1,
+    frameFrom: 2,
+    frameTo: 5,
   }),
   project({
     id: "nouveau-bar",
@@ -273,10 +275,10 @@ const catalog: Project[] = [
     id: "take-burger",
     name: "Take Burger",
     category: "Interior Design",
-    location: "USA",
+    location: "Riyadh, KSA",
     timeline: "2024 — 2025",
     summary:
-      "A burger restaurant interior built for speed of service — bold finishes, clear queueing and an open kitchen edge.",
+      "A burger restaurant interior in Riyadh built for speed of service — bold finishes, clear queueing and an open kitchen edge.",
     brief:
       "The room balances high-energy brand cues with a practical plan for orders, pickup and short-stay dining.",
     prefix: "take-burger",
@@ -318,12 +320,13 @@ const catalog: Project[] = [
     prefix: "barrett-jackson",
     cover: 1,
     frameFrom: 2,
-    frameTo: 9,
+    frameTo: 5,
   }),
   project({
     id: "tonino-lamborghini",
     name: "Tonino Lamborghini",
     category: "Interior Design",
+    categories: ["Interior Design", "CAD/Revit & Documentation"],
     location: "Tokyo, Japan",
     timeline: "2023 — 2024",
     summary:
@@ -331,14 +334,21 @@ const catalog: Project[] = [
     brief:
       "Dark, high-contrast finishes and controlled lighting put the merchandise first while keeping the room elegant and clear.",
     prefix: "lamborghini",
-    cover: 3,
+    cover: 1,
     frameFrom: 2,
-    frameTo: 7,
+    frameTo: 6,
+    video: {
+      src: "/images/lamborghini-completion.webp",
+      poster: "/images/lamborghini-01.webp",
+      label: "Drawings & technical package loop",
+      kind: "gif",
+    },
   }),
   project({
     id: "chaos-karts",
     name: "Chaos Karts",
     category: "Interior Design",
+    categories: ["Interior Design", "CAD/Revit & Documentation"],
     location: "Dubai, UAE",
     timeline: "2023 — 2024",
     summary:
@@ -348,12 +358,19 @@ const catalog: Project[] = [
     prefix: "chaos-karts",
     cover: 1,
     frameFrom: 2,
-    frameTo: 12,
+    frameTo: 7,
+    video: {
+      src: "/images/chaos-karts-completion.webp",
+      poster: "/images/chaos-karts-01.webp",
+      label: "Drawings & completion loop",
+      kind: "gif",
+    },
   }),
   project({
     id: "e-outdoors",
     name: "E-Outdoors",
     category: "Interior Design",
+    categories: ["Interior Design", "CAD/Revit & Documentation"],
     location: "Canada",
     timeline: "2023 — 2024",
     summary:
@@ -363,11 +380,11 @@ const catalog: Project[] = [
     prefix: "e-outdoors",
     cover: 1,
     frameFrom: 2,
-    frameTo: 8,
+    frameTo: 17,
     video: {
       src: "/images/e-outdoors-completion.webp",
       poster: "/images/e-outdoors-01.webp",
-      label: "Completion loop",
+      label: "Drawings & completion loop",
       kind: "gif",
     },
   }),
@@ -465,13 +482,13 @@ const catalog: Project[] = [
     prefix: "bin-yaber-02",
     cover: 1,
     frameFrom: 2,
-    frameTo: 8,
+    frameTo: 6,
   }),
   project({
     id: "richards-residence",
     name: "Richards Residence",
     category: "Architecture",
-    categories: ["Architecture", "Interior Design", "3D Visualization"],
+    categories: ["Architecture", "Interior Design", "3D Visualization", "CAD/Revit & Documentation"],
     location: "Oakland, CA, USA",
     timeline: "2024 — 2025",
     summary:
@@ -481,11 +498,11 @@ const catalog: Project[] = [
     prefix: "richards-residence",
     cover: 1,
     frameFrom: 2,
-    frameTo: 8,
+    frameTo: 12,
     video: {
       src: "/images/richards-residence-completion.webp",
       poster: "/images/richards-residence-01.webp",
-      label: "Completion loop",
+      label: "Drawings & completion loop",
       kind: "gif",
     },
   }),
@@ -493,7 +510,7 @@ const catalog: Project[] = [
     id: "flavoursrest",
     name: "Flavoursrest Building",
     category: "Architecture",
-    categories: ["Architecture", "3D Visualization"],
+    categories: ["Architecture", "3D Visualization", "CAD/Revit & Documentation"],
     location: "Canada",
     timeline: "2023 — 2024",
     summary:
@@ -502,9 +519,14 @@ const catalog: Project[] = [
       "Massing, facade and approach are composed so the building reads clearly as a destination from the street.",
     prefix: "flavoursrest",
     cover: 1,
-    frameFrom: 1,
-    frameTo: 11,
-    order: [1, 4, 2, 7, 3, 5, 6, 8, 9, 10, 11],
+    frameFrom: 2,
+    frameTo: 5,
+    video: {
+      src: "/images/flavoursrest-completion.webp",
+      poster: "/images/flavoursrest-01.webp",
+      label: "Drawings & completion loop",
+      kind: "gif",
+    },
   }),
   project({
     id: "naache-commons",
@@ -518,10 +540,9 @@ const catalog: Project[] = [
     brief:
       "The studies explore approach, facade rhythm and site presence for a mixed commercial location.",
     prefix: "naache",
-    cover: 9,
-    frameFrom: 1,
-    frameTo: 14,
-    order: [9, 2, 10, 11, 1, 3, 4, 5, 6, 7, 8, 12, 13, 14],
+    cover: 1,
+    frameFrom: 2,
+    frameTo: 7,
   }),
   project({
     id: "wejdan-salon",
@@ -551,7 +572,7 @@ const catalog: Project[] = [
     id: "brooks-building",
     name: "Brooks Building",
     category: "Architecture",
-    categories: ["Architecture", "3D Visualization"],
+    categories: ["Architecture", "3D Visualization", "CAD/Revit & Documentation"],
     location: "Canada",
     timeline: "2024 — 2025",
     projectType: "Commercial architecture",
@@ -625,6 +646,7 @@ const catalog: Project[] = [
     id: "modern-usa-house",
     name: "Modern USA House",
     category: "Architecture",
+    categories: ["Architecture", "CAD/Revit & Documentation"],
     location: "USA",
     timeline: "2024 — 2025",
     projectType: "Residential",
@@ -663,6 +685,7 @@ const catalog: Project[] = [
     id: "usa-ranch-house",
     name: "USA Ranch House",
     category: "Architecture",
+    categories: ["Architecture", "CAD/Revit & Documentation"],
     location: "USA",
     timeline: "2024 — 2025",
     projectType: "Residential",
@@ -721,10 +744,12 @@ const catalog: Project[] = [
     location: "KSA",
     timeline: "2024 — 2025",
     projectType: "Retail",
+    client: "Motion Sportswear",
+    scope: "Interior design, retail space planning and 3D visualization",
     summary:
       "A modern athletic retail interior for Motion Sportswear in KSA — dynamic lighting, perimeter display bays and sharp product staging.",
     brief:
-      "The store layout highlights footwear and apparel zones with high-contrast architectural lighting and clean circulation.",
+      "The store layout highlights footwear and apparel zones with high-contrast architectural lighting, custom display fixtures, feature wall branding, and clear customer circulation from entrance to checkout.",
     prefix: "motion-sportswear",
     cover: 1,
     frameFrom: 1,
@@ -732,6 +757,13 @@ const catalog: Project[] = [
   }),
 ];
 
-const retired = new Set(["bin-yaber"]);
+const retired = new Set([
+  "bin-yaber",
+  "masala-pizza-chicago",
+  "tacotarian",
+  "odoe-desserts",
+  "maryland-chicken",
+  "cutbox",
+]);
 
 export const projects = catalog.filter((item) => !retired.has(item.id));

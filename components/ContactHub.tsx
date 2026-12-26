@@ -43,7 +43,7 @@ const inputClass =
 const selectClass =
   "w-full rounded-[8px] border border-n-300 bg-white px-3.5 py-2.5 text-[14px] text-charcoal outline-none transition-colors focus:border-charcoal";
 
-export function ContactHub() {
+export function ContactHub({ embedded = false }: { embedded?: boolean }) {
   const params = useSearchParams();
   const [enquiryMode, setEnquiryMode] = useState<"design" | "outsourcing">("design");
   const [name, setName] = useState("");
@@ -172,71 +172,89 @@ export function ContactHub() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-charcoal py-14 text-white md:py-20">
-        <div className="bg-grid pointer-events-none absolute inset-0 opacity-75" aria-hidden />
-        <MapBackdrop place="right" />
-        <div className="relative mx-auto w-full max-w-[1360px] px-6">
-          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-            <div className="max-w-2xl">
-              <p className="flex items-center gap-3 font-display text-[12px] font-semibold tracking-[0.16em] text-action uppercase">
-                Contact Us
-                <span className="h-[2px] w-10 bg-action" aria-hidden />
-              </p>
-              <h1 className="mt-4 font-display text-[clamp(36px,4.6vw,58px)] font-bold leading-[1.04] tracking-[-0.035em]">
-                Let&apos;s Discuss
-                <span className="mt-1 block text-action">Your Next Project.</span>
-              </h1>
-              <p className="mt-4 max-w-xl text-[16px] leading-[1.6] text-white/75">
-                Tell us about your architectural, interior design, or outsourcing requirements, and our team will get back to you with a clear next step. Need a tailored scope? Contact our team for a personalized package.
-              </p>
-              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-[13px] text-white/80">
-                <span className="flex items-center gap-2">
-                  <Clock className="h-4 w-4 text-signal" strokeWidth={1.75} />
-                  <span>
-                    <strong className="block font-semibold text-white">Quick Response</strong>
-                    Within 2 Hours
+      {embedded ? null : (
+        <section className="relative overflow-hidden bg-charcoal py-14 text-white md:py-20">
+          <div className="bg-grid pointer-events-none absolute inset-0 opacity-75" aria-hidden />
+          <MapBackdrop place="right" />
+          <div className="relative mx-auto w-full max-w-[1360px] px-6">
+            <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+              <div className="max-w-2xl">
+                <p className="flex items-center gap-3 font-display text-[12px] font-semibold tracking-[0.16em] text-action uppercase">
+                  Contact Us
+                  <span className="h-[2px] w-10 bg-action" aria-hidden />
+                </p>
+                <h1 className="mt-4 font-display text-[clamp(36px,4.6vw,58px)] font-bold leading-[1.04] tracking-[-0.035em]">
+                  Let&apos;s Discuss
+                  <span className="mt-1 block text-action">Your Next Project.</span>
+                </h1>
+                <p className="mt-4 max-w-xl text-[16px] leading-[1.6] text-white/75">
+                  Tell us about your architectural, interior design, or outsourcing requirements, and our team will get back to you with a clear next step. Need a tailored scope? Contact our team for a personalized package.
+                </p>
+                <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-[13px] text-white/80">
+                  <span className="flex items-center gap-2">
+                    <Clock className="h-4 w-4 text-signal" strokeWidth={1.75} />
+                    <span>
+                      <strong className="block font-semibold text-white">Quick Response</strong>
+                      Within 2 Hours
+                    </span>
                   </span>
-                </span>
-                <span className="hidden h-6 w-px bg-white/15 sm:block" aria-hidden />
-                <span className="flex items-center gap-2">
-                  <FileCheck2 className="h-4 w-4 text-signal" strokeWidth={1.75} />
-                  <span>
-                    <strong className="block font-semibold text-white">Project Proposal</strong>
-                    Within 24 Hours
+                  <span className="hidden h-6 w-px bg-white/15 sm:block" aria-hidden />
+                  <span className="flex items-center gap-2">
+                    <FileCheck2 className="h-4 w-4 text-signal" strokeWidth={1.75} />
+                    <span>
+                      <strong className="block font-semibold text-white">Project Proposal</strong>
+                      Within 24 Hours
+                    </span>
                   </span>
-                </span>
-                <span className="hidden h-6 w-px bg-white/15 sm:block" aria-hidden />
-                <span className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-signal" strokeWidth={1.75} />
-                  <span>
-                    <strong className="block font-semibold text-white">NDA Available</strong>
-                    Total Confidentiality
+                  <span className="hidden h-6 w-px bg-white/15 sm:block" aria-hidden />
+                  <span className="flex items-center gap-2">
+                    <ShieldCheck className="h-4 w-4 text-signal" strokeWidth={1.75} />
+                    <span>
+                      <strong className="block font-semibold text-white">NDA Available</strong>
+                      Total Confidentiality
+                    </span>
                   </span>
-                </span>
+                </div>
               </div>
+              <dl className="flex flex-wrap items-center gap-x-8 gap-y-4">
+                <div>
+                  <dt className="font-display text-[clamp(28px,3vw,36px)] font-bold text-signal">1000+</dt>
+                  <dd className="text-[13px] text-white/70">Projects</dd>
+                </div>
+                <div className="h-8 w-px bg-white/15" aria-hidden />
+                <div>
+                  <dt className="font-display text-[clamp(28px,3vw,36px)] font-bold text-action">30+</dt>
+                  <dd className="text-[13px] text-white/70">Countries</dd>
+                </div>
+                <div className="h-8 w-px bg-white/15" aria-hidden />
+                <div>
+                  <dt className="font-display text-[clamp(28px,3vw,36px)] font-bold text-signal">4</dt>
+                  <dd className="text-[13px] text-white/70">Continents</dd>
+                </div>
+              </dl>
             </div>
-            <dl className="flex flex-wrap items-center gap-x-8 gap-y-4">
-              <div>
-                <dt className="font-display text-[clamp(28px,3vw,36px)] font-bold text-signal">800+</dt>
-                <dd className="text-[13px] text-white/70">Projects</dd>
-              </div>
-              <div className="h-8 w-px bg-white/15" aria-hidden />
-              <div>
-                <dt className="font-display text-[clamp(28px,3vw,36px)] font-bold text-action">30+</dt>
-                <dd className="text-[13px] text-white/70">Countries</dd>
-              </div>
-              <div className="h-8 w-px bg-white/15" aria-hidden />
-              <div>
-                <dt className="font-display text-[clamp(28px,3vw,36px)] font-bold text-signal">4</dt>
-                <dd className="text-[13px] text-white/70">Continents</dd>
-              </div>
-            </dl>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      <section className="bg-n-100 py-14 text-charcoal md:py-20">
+      <section id={embedded ? "contact" : undefined} className="bg-n-100 py-14 text-charcoal md:py-20">
         <div className="mx-auto w-full max-w-[1360px] px-6">
+          {embedded ? (
+            <div className="mb-10 flex flex-col justify-between gap-4 border-b border-n-300 pb-8 md:flex-row md:items-end">
+              <div>
+                <p className="flex items-center gap-3 font-display text-[12px] font-semibold tracking-[0.16em] text-n-700 uppercase">
+                  <span className="h-[2px] w-7 bg-signal" aria-hidden />
+                  Contact
+                </p>
+                <h2 className="mt-3 font-display text-[clamp(32px,4vw,46px)] font-bold leading-[1.08] tracking-[-0.035em] text-charcoal">
+                  Let&apos;s Discuss <span className="title-accent">Your Next Project.</span>
+                </h2>
+              </div>
+              <p className="max-w-md text-[15px] leading-[1.6] text-n-700">
+                Share the site, service, or package you need — our team replies within 2 hours with a clear next step.
+              </p>
+            </div>
+          ) : null}
           <div className="grid items-start gap-6 lg:grid-cols-12">
             {/* Left Column: Enquiry Type + Why Work With Archiloom */}
             <div className="space-y-5 lg:col-span-3">
@@ -619,14 +637,14 @@ export function ContactHub() {
               <div className="rounded-xl border border-n-300 bg-white p-4">
                 <div className="flex items-center gap-2">
                   <MapPin className="h-4 w-4 text-signal" />
-                  <p className="font-display text-[13px] font-semibold text-charcoal">Global Delivery Hubs</p>
+                  <p className="font-display text-[13px] font-semibold text-charcoal">Global Delivery Regions</p>
                 </div>
-                <p className="mt-2 text-[12px] leading-relaxed text-n-700">
-                  Serving clients across <strong className="text-charcoal">USA &amp; Canada</strong>,{" "}
-                  <strong className="text-charcoal">UK &amp; Europe</strong>,{" "}
-                  <strong className="text-charcoal">Middle East (UAE &amp; KSA)</strong>, and{" "}
-                  <strong className="text-charcoal">Australia</strong>.
-                </p>
+                <ul className="mt-2.5 space-y-1 text-[12px] text-n-700">
+                  <li><strong className="text-charcoal">North America:</strong> USA &amp; Canada</li>
+                  <li><strong className="text-charcoal">Europe:</strong> UK &amp; EU</li>
+                  <li><strong className="text-charcoal">Middle East:</strong> UAE &amp; KSA</li>
+                  <li><strong className="text-charcoal">Asia-Pacific:</strong> Australia &amp; Asia</li>
+                </ul>
               </div>
 
               <div className="rounded-xl border border-n-300 bg-white p-5">

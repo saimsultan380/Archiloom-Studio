@@ -15,8 +15,8 @@ const highlights: Array<{ label: string; icon: IconName }> = [
 
 const stats = [
   { value: "1000+", label: "Projects Delivered" },
-  { value: "200+", label: "Global Clients" },
-  { value: "10+", label: "Countries Served" },
+  { value: "350+", label: "Global Clients" },
+  { value: "30+", label: "Countries Served" },
 ];
 
 function project(lon: number, lat: number) {

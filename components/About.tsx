@@ -28,7 +28,7 @@ export function About() {
                 <span className="font-semibold text-signal">Archiloom Studio</span> brings together architects, interior designers, and technical professionals to deliver architectural outsourcing, design, documentation, and visualization services worldwide.
               </p>
               <p>
-                Established in <span className="font-semibold text-action">2024</span>, our studio builds on a team&apos;s professional experience dating back to <span className="font-semibold text-action">2016</span>, with over <span className="font-semibold text-action">800</span> projects delivered across international markets.
+                Established in <span className="font-semibold text-action">2024</span>, our studio builds on a team&apos;s professional experience dating back to <span className="font-semibold text-action">2016</span>, with over <span className="font-semibold text-action">1000+</span> projects delivered across international markets.
               </p>
             </div>
           </div>

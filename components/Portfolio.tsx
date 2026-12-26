@@ -125,7 +125,7 @@ export function Portfolio() {
               <Image src={selected.image} alt={selected.imageAlt} fill className="object-cover" sizes="720px" />
             </div>
             <p className="mt-5 font-display text-sm font-semibold tracking-[0.08em] text-n-700 uppercase">
-              {selected.location} · {selected.timeline}
+              {selected.location}
             </p>
             <p className="mt-3 text-[16px] leading-[1.6]">{selected.summary}</p>
             <div className="mt-8 flex flex-nowrap items-stretch gap-2 sm:gap-3">

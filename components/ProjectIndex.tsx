@@ -63,7 +63,7 @@ export function ProjectIndex() {
                     sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
                   />
                 </div>
-                <p className="mt-3 text-[14px] leading-snug text-n-700">{project.timeline}</p>
+                <p className="mt-3 text-[14px] leading-snug text-n-700">{project.categories.join(" / ")}</p>
               </Link>
             ))}
           </div>

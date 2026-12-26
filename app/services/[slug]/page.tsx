@@ -73,7 +73,7 @@ export default async function ServiceDetailPage({
             </div>
             <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-white/15 pt-7 max-w-md">
               <div>
-                <dt className="font-display text-[26px] font-bold text-white">800+</dt>
+                <dt className="font-display text-[26px] font-bold text-white">1000+</dt>
                 <dd className="text-[12px] text-white/65">Projects</dd>
               </div>
               <div>

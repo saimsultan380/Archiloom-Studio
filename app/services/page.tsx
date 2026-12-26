@@ -47,7 +47,7 @@ export default function ServicesPage() {
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 font-display text-[clamp(18px,2.2vw,24px)] font-bold tracking-[-0.02em]">
               <span>
-                <span className="text-signal">+800</span> Projects
+                <span className="text-signal">+1000</span> Projects
               </span>
               <span className="text-white/40" aria-hidden>—</span>
               <span>

@@ -1,10 +1,11 @@
 /**
- * Compresses new project packs from public/WEBSITE PORTFOLIO
+ * Re-imports ALL active project packs from public/WEBSITE PORTFOLIO
  * into public/images/{slug}-NN.webp (and {slug}-completion.webp for GIFs).
+ * Removes stale {slug}-NN.webp frames before writing so counts match exactly.
  *
  * Usage: node scripts/import-website-portfolio.mjs
  */
-import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from "fs";
+import { existsSync, mkdirSync, readdirSync, statSync, unlinkSync, writeFileSync } from "fs";
 import { extname, join } from "path";
 import { fileURLToPath } from "url";
 import sharp from "sharp";
@@ -26,6 +27,11 @@ const jobs = [
     dirs: ["ARCHITECTURE & RENDERING PROJECTS/BUSSINESS COMPLEX"],
   },
   {
+    slug: "flavoursrest",
+    dirs: ["ARCHITECTURE & RENDERING PROJECTS/FLAVOURSREST RESTAURANT EXTERIOR - CANADA- (ft-mm)"],
+    gifs: true,
+  },
+  {
     slug: "galleria-center",
     dirs: ["ARCHITECTURE & RENDERING PROJECTS/GALLERIA CENTER"],
   },
@@ -42,8 +48,17 @@ const jobs = [
     gifs: true,
   },
   {
+    slug: "naache",
+    dirs: ["ARCHITECTURE & RENDERING PROJECTS/NAACHE COMMONS  SITE  - CANADA - (ft-mm)"],
+  },
+  {
     slug: "residential-building",
     dirs: ["ARCHITECTURE & RENDERING PROJECTS/RESIDENTIAL BUILDLING"],
+  },
+  {
+    slug: "richards-residence",
+    dirs: ["ARCHITECTURE & RENDERING PROJECTS/RICHARDS RESIDENCE -OKLAND,CA - USA"],
+    gifs: true,
   },
   {
     slug: "usa-ranch-house",
@@ -51,12 +66,51 @@ const jobs = [
     gifs: true,
   },
   {
+    slug: "seven-leaves",
+    dirs: ["COMMERCIAL AND INTERIOR DESIGN PROJECTS/7-LEAVES CAFE-SAN FRANCISCO, CA - USA- (mm)"],
+  },
+  {
+    slug: "barrett-jackson",
+    dirs: ["COMMERCIAL AND INTERIOR DESIGN PROJECTS/BARRETT JACKSON STORE - USA- (ft)"],
+  },
+  {
+    slug: "bin-yaber-02",
+    dirs: ["COMMERCIAL AND INTERIOR DESIGN PROJECTS/BIN YABER DRIVING -02 - UAE - (mm)"],
+  },
+  {
+    slug: "chaos-karts",
+    dirs: ["COMMERCIAL AND INTERIOR DESIGN PROJECTS/CHAOSKARTS - DUBAI - UAE"],
+    gifs: true,
+  },
+  {
+    slug: "cinnabon",
+    dirs: ["COMMERCIAL AND INTERIOR DESIGN PROJECTS/CHINNABON - LAH- PK - (ft)"],
+  },
+  {
     slug: "dedicated-healthy-meal",
     dirs: ["COMMERCIAL AND INTERIOR DESIGN PROJECTS/DEDICATED HEALTHY MEAL - CANADA- (ft-mm)"],
   },
   {
-    slug: "maryland-chicken",
-    dirs: ["COMMERCIAL AND INTERIOR DESIGN PROJECTS/MARYLAND CHICKEN - UK- (mm)"],
+    slug: "e-outdoors",
+    dirs: ["COMMERCIAL AND INTERIOR DESIGN PROJECTS/E - OUTDOOR STORE - CANADA- (ft)"],
+    gifs: true,
+    preferGif: "DRAWINGS.gif",
+  },
+  {
+    slug: "finish-line",
+    dirs: ["COMMERCIAL AND INTERIOR DESIGN PROJECTS/FINISH LINE HAIRCUT - USA- (ft)"],
+    gifs: true,
+  },
+  {
+    slug: "lamborghini",
+    dirs: ["COMMERCIAL AND INTERIOR DESIGN PROJECTS/LAMBORGINI SHOP -TOKYO - JAPAN- (mm)"],
+    gifs: true,
+  },
+  {
+    slug: "masala",
+    dirs: ["COMMERCIAL AND INTERIOR DESIGN PROJECTS/MASALA PIZZA -5 - SCHAUMBURG, IL, USA - (ft)"],
+    gifs: true,
+    preferGif: "DRAWINGS.gif",
   },
   {
     slug: "motion-sportswear",
@@ -69,6 +123,15 @@ function rankFile(name) {
   if (lower.includes("thumbnail image for portfolio")) return 0;
   if (lower.includes("thumbnail image for project") || lower.includes("thumbnail image project")) return 1;
   return 2;
+}
+
+function clearOldFrames(slug) {
+  const re = new RegExp(`^${slug}-(\\d{2}|completion)\\.webp$`);
+  for (const name of readdirSync(outDir)) {
+    if (re.test(name)) {
+      unlinkSync(join(outDir, name));
+    }
+  }
 }
 
 async function writeWebp(src, dest) {
@@ -84,7 +147,7 @@ async function writeWebp(src, dest) {
 }
 
 async function writeAnimatedWebp(src, dest) {
-  const buffer = await sharp(src, { animated: true, pages: -1, limitInputPixels: false })
+  const buffer = await sharp(src, { animated: true, pages: -1, limitInputPixels: false, failOn: "none" })
     .webp({ quality: 72, effort: 4 })
     .toBuffer();
   writeFileSync(dest, buffer);
@@ -97,6 +160,7 @@ async function run() {
   let totalAfter = 0;
 
   for (const job of jobs) {
+    clearOldFrames(job.slug);
     const stills = [];
     const gifs = [];
 
@@ -134,15 +198,17 @@ async function run() {
 
     let hasGif = false;
     if (job.gifs && gifs.length > 0) {
+      const chosenGif =
+        (job.preferGif && gifs.find((g) => g.name.toLowerCase() === job.preferGif.toLowerCase())) || gifs[0];
       const dest = join(outDir, `${job.slug}-completion.webp`);
-      const after = await writeAnimatedWebp(gifs[0].full, dest);
-      totalBefore += gifs[0].size;
+      const after = await writeAnimatedWebp(chosenGif.full, dest);
+      totalBefore += chosenGif.size;
       totalAfter += after;
       hasGif = true;
     }
 
     console.log(
-      `${job.slug}: ${stills.length} stills${hasGif ? " + completion loop" : ""}`,
+      `${job.slug}: ${stills.length} stills${hasGif ? " + drawings/completion loop" : ""}`,
     );
   }
 
