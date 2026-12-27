@@ -323,6 +323,30 @@ const catalog: Project[] = [
     frameTo: 5,
   }),
   project({
+    id: "wejdan-salon",
+    name: "Wejdan Salon",
+    category: "Interior Design",
+    location: "Riyadh, KSA",
+    timeline: "2024 — 2025",
+    projectType: "Beauty",
+    client: "Wejdan Salon",
+    scope: "Interior design, space planning and visualization",
+    summary:
+      "A flagship salon interior in Riyadh — reception, styling stations and a calm guest path finished for opening day.",
+    brief:
+      "The fit-out organises arrival, styling and back-of-house so the room stays clear and polished through a full day of appointments.",
+    prefix: "wejdan",
+    cover: 1,
+    frameFrom: 2,
+    frameTo: 30,
+    video: {
+      src: "/images/wejdan-completion.webp",
+      poster: "/images/wejdan-01.webp",
+      label: "Completion loop",
+      kind: "gif",
+    },
+  }),
+  project({
     id: "tonino-lamborghini",
     name: "Tonino Lamborghini",
     category: "Interior Design",
@@ -545,30 +569,6 @@ const catalog: Project[] = [
     frameTo: 7,
   }),
   project({
-    id: "wejdan-salon",
-    name: "Wejdan Salon",
-    category: "Interior Design",
-    location: "Riyadh, KSA",
-    timeline: "2024 — 2025",
-    projectType: "Beauty",
-    client: "Wejdan Salon",
-    scope: "Interior design, space planning and visualization",
-    summary:
-      "A salon interior in Riyadh — reception, styling stations and a calm guest path finished for opening day.",
-    brief:
-      "The fit-out organises arrival, styling and back-of-house so the room stays clear and polished through a full day of appointments.",
-    prefix: "wejdan",
-    cover: 1,
-    frameFrom: 2,
-    frameTo: 30,
-    video: {
-      src: "/images/wejdan-completion.webp",
-      poster: "/images/wejdan-01.webp",
-      label: "Completion loop",
-      kind: "gif",
-    },
-  }),
-  project({
     id: "brooks-building",
     name: "Brooks Building",
     category: "Architecture",
@@ -762,6 +762,7 @@ const retired = new Set([
   "masala-pizza-chicago",
   "tacotarian",
   "odoe-desserts",
+  "barrett-jackson",
   "maryland-chicken",
   "cutbox",
 ]);

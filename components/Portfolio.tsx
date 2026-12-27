@@ -53,7 +53,7 @@ export function Portfolio() {
 
   return (
     <section id="work" className="bg-white py-16 md:py-24 lg:py-32">
-      <Container className="max-w-[1440px]">
+      <Container className="max-w-[1680px] md:px-10 lg:px-12">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <SectionLabel label="Work" />

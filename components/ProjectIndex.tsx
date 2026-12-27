@@ -12,7 +12,7 @@ export function ProjectIndex() {
 
   return (
     <section className="bg-white pb-16 text-charcoal md:pb-24">
-      <div className="mx-auto w-full max-w-[1440px] px-6 pt-10 md:px-10 md:pt-16">
+      <div className="mx-auto w-full max-w-[1680px] px-6 pt-10 md:px-10 lg:px-12 md:pt-16">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h1 className="font-display text-[clamp(64px,10vw,128px)] leading-none font-medium tracking-[-0.05em]">
             WORK
@@ -42,11 +42,11 @@ export function ProjectIndex() {
           })}
         </div>
       </div>
-      <div className="mx-auto mt-10 w-full max-w-[1440px] px-6 md:mt-12 md:px-10">
+      <div className="mx-auto mt-10 w-full max-w-[1680px] px-6 md:mt-12 md:px-10 lg:px-12">
         {visible.length === 0 ? (
           <p className="text-n-700">No studies in this category yet.</p>
         ) : (
-          <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8">
+          <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 lg:gap-x-7">
             {visible.map((project) => (
               <Link key={project.id} href={`/projects/${project.id}/`} className="group min-w-0">
                 <p className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 font-display text-[11px] font-semibold tracking-[0.16em] text-n-700 uppercase">

@@ -57,7 +57,7 @@ export function ProjectDetail({
               onLeave={onLeave}
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/35 to-transparent" />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto w-full max-w-[1440px] px-6 pb-10 md:px-10 md:pb-14">
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto w-full max-w-[1680px] px-6 pb-10 md:px-10 lg:px-12 md:pb-14">
               <p className="font-display text-[12px] font-semibold tracking-[0.16em] text-white/75 uppercase">
                 {project.categories.join(" / ")} · {project.location}
               </p>
@@ -67,7 +67,7 @@ export function ProjectDetail({
             </div>
           </div>
 
-          <section className="mx-auto w-full max-w-[1440px] px-6 py-12 md:px-10 md:py-16">
+          <section className="mx-auto w-full max-w-[1680px] px-6 py-12 md:px-10 lg:px-12 md:py-14">
             <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
               <p className="max-w-3xl font-display text-[clamp(22px,2.8vw,34px)] leading-[1.25] font-medium tracking-[-0.03em] lg:col-span-7">
                 {project.summary}
@@ -108,7 +108,7 @@ export function ProjectDetail({
           />
 
           {gifIndex >= 0 || isFilm ? (
-            <section className="mx-auto w-full max-w-[1440px] px-6 py-14 md:px-10 md:py-20">
+            <section className="mx-auto w-full max-w-[1680px] px-6 py-12 md:px-10 lg:px-12 md:py-16">
               <p className="font-display text-[12px] font-semibold tracking-[0.16em] text-n-500 uppercase">
                 {isLoop ? "Completion loop" : "Completion video"}
               </p>
@@ -160,7 +160,7 @@ export function ProjectDetail({
             </section>
           ) : null}
 
-          <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-6 px-6 py-8 md:px-10">
+          <div className="mx-auto flex w-full max-w-[1680px] flex-wrap items-center justify-between gap-6 px-6 py-8 md:px-10 lg:px-12">
             <Link
               href="/projects/"
               className="font-display text-sm font-semibold tracking-[0.08em] uppercase"
@@ -170,7 +170,7 @@ export function ProjectDetail({
             <Button href="/contact/">Start a project like this</Button>
           </div>
 
-          <div className="mx-auto w-full max-w-[1440px] px-6 pb-10 md:px-10">
+          <div className="mx-auto w-full max-w-[1680px] px-6 pb-10 md:px-10 lg:px-12">
             <Link
               href={`/projects/${next.id}/`}
               className="group relative block h-[58vh] min-h-[340px] overflow-hidden bg-charcoal"

@@ -6,14 +6,6 @@ import { useEffect, useRef, useState } from "react";
 import type { ProjectFrame } from "@/data/projects";
 import { cn } from "@/lib/cn";
 
-function chunkFrames(frames: ProjectFrame[]) {
-  const rows: ProjectFrame[][] = [];
-  for (let i = 0; i < frames.length; i += 2) {
-    rows.push(frames.slice(i, i + 2));
-  }
-  return rows;
-}
-
 export function ProjectGallery({
   items,
   projectName,
@@ -209,7 +201,6 @@ export function ProjectGallery({
 export function ProjectGalleryTile({
   frame,
   paired,
-  tall,
   fill,
   priority,
   onOpen,
@@ -283,53 +274,74 @@ export function ProjectFrameGrid({
   /** Index of frames[0] inside the full lightbox items array. */
   indexOffset?: number;
 }) {
-  /**
-   * Large sets (7+ gallery images): every row is two-up.
-   * Smaller sets: first frame full width, then pairs.
-   */
-  const useAllPairs = frames.length >= 7;
-  const lead = useAllPairs ? null : frames[0];
-  const rest = useAllPairs ? frames : frames.slice(1);
-  const pairs = chunkFrames(rest);
-  const pairIndexOffset = useAllPairs ? 0 : 1;
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  if (frames.length === 0) return null;
+
+  function scrollBy(direction: -1 | 1) {
+    const el = trackRef.current;
+    if (!el) return;
+    const step = Math.max(320, Math.round(el.clientWidth * 0.72));
+    el.scrollBy({ left: direction * step, behavior: "smooth" });
+  }
 
   return (
-    <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-3 px-6 md:gap-4 md:px-10">
-      {lead ? (
-        <ProjectGalleryTile
-          frame={lead}
-          tall
-          priority
-          onOpen={() => openAt(indexOffset)}
-          onEnter={onEnter}
-          onMove={onMove}
-          onLeave={onLeave}
-        />
-      ) : null}
-      {pairs.map((pair, pairIndex) => (
-        <div
-          key={`pair-${pairIndex}`}
-          className={
-            pair.length === 2
-              ? "grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4"
-              : "grid grid-cols-1"
-          }
-        >
-          {pair.map((frame, i) => (
+    <section className="mx-auto w-full max-w-[1680px] px-6 md:px-10 lg:px-12" aria-label="Project gallery carousel">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border-t border-n-300 pt-8">
+        <div>
+          <p className="font-display text-[12px] font-semibold tracking-[0.16em] text-n-500 uppercase">
+            Gallery ({frames.length} {frames.length === 1 ? "view" : "views"})
+          </p>
+          <p className="mt-1 text-[14px] text-n-700">Scroll horizontally or click any view to enlarge.</p>
+        </div>
+        {frames.length > 1 ? (
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => scrollBy(-1)}
+              aria-label="Scroll gallery left"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-n-300 bg-white text-charcoal transition-colors hover:border-charcoal hover:bg-n-100"
+            >
+              <ChevronLeft className="h-4 w-4" strokeWidth={1.75} />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollBy(1)}
+              aria-label="Scroll gallery right"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-n-300 bg-white text-charcoal transition-colors hover:border-charcoal hover:bg-n-100"
+            >
+              <ChevronRight className="h-4 w-4" strokeWidth={1.75} />
+            </button>
+          </div>
+        ) : null}
+      </div>
+
+      <div
+        ref={trackRef}
+        className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 scroll-smooth"
+      >
+        {frames.map((frame, index) => (
+          <div
+            key={frame.src}
+            className={cn(
+              "shrink-0 snap-start",
+              frames.length === 1
+                ? "w-full"
+                : "w-[84vw] sm:w-[62vw] md:w-[46%] lg:w-[42%]",
+            )}
+          >
             <ProjectGalleryTile
-              key={frame.src}
               frame={frame}
-              paired={pair.length === 2}
-              tall={pair.length === 1}
-              priority={pairIndex === 0 && i === 0}
-              onOpen={() => openAt(indexOffset + pairIndexOffset + pairIndex * 2 + i)}
+              paired={frames.length > 1}
+              priority={index < 2}
+              onOpen={() => openAt(indexOffset + index)}
               onEnter={onEnter}
               onMove={onMove}
               onLeave={onLeave}
             />
-          ))}
-        </div>
-      ))}
-    </div>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
